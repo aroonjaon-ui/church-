@@ -1,0 +1,16 @@
+# Netlify deployment: static files are built into dist/ (secrets stay out).
+# The AI endpoint stays at /api/ask on both Netlify and Vercel.
+[build]
+  command = "node build-static.mjs"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/ask"
+  to = "/.netlify/functions/ask"
+  status = 200
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

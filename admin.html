@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6e4f3">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Greater Light Mission</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/theme-purple.css"><link rel="stylesheet" href="css/motion.css"><link rel="stylesheet" href="css/admin.css"><link rel="icon" type="image/png" href="images/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/supabase.js"></script>
+<script src="js/pwa.js" defer></script>
+</head><body>
+<div class="admin-wrap">
+  <div class="admin-head">
+    <a class="brand" href="index.html"><img src="images/logo.png" alt="Greater Light Mission logo" style="height:42px;width:auto">Admin</a>
+    <button class="cy-btn" id="adOut" type="button" hidden>Log out</button>
+  </div>
+
+  <div id="loginCard" class="cb cloud rg-card admin-login">
+    <h1>Admin sign in</h1>
+    <p>Only the designated admin account can manage content.</p>
+    <div class="admin-grid">
+      <div class="full"><label for="adEmail">Email</label><input id="adEmail" type="email" autocomplete="username" maxlength="120"></div>
+      <div class="full"><label for="adPass">Password</label><input id="adPass" type="password" autocomplete="current-password" maxlength="100"></div>
+    </div>
+    <div class="admin-actions"><button class="cy-btn" id="adIn" type="button">Sign in</button><button class="cy-btn ghost" id="adSignup" type="button">Create admin account</button></div>
+    <div class="admin-msg" id="adMsg" role="alert"></div>
+    <p style="font-size:12px">New accounts need email confirmation, then one SQL step to grant admin (see README).</p>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="admin-tabs">
+      <button data-p="sermons" class="on" type="button">Sermons &amp; audio</button>
+      <button data-p="service" type="button">Service</button>
+      <button data-p="events" type="button">Events</button>
+      <button data-p="giving" type="button">Giving accounts</button>
+    </div>
+
+    <!-- SERMONS -->
+    <section class="admin-panel on" data-panel="sermons">
+      <div class="cb cloud rg-card admin-card">
+        <h2>Saved sermons</h2>
+        <ul class="admin-list" id="smAdminList"></ul>
+      </div>
+      <div class="cb cloud rg-card admin-card">
+        <h2 id="smFormTitle">Add sermon</h2>
+        <form id="smAdminForm">
+          <div class="admin-grid">
+            <div class="full"><label for="sfTitle">Sermon title *</label><input id="sfTitle" maxlength="120" required></div>
+            <div><label for="sfSpeaker">Speaker</label><input id="sfSpeaker" maxlength="100" placeholder="e.g. Pastor Wealth"></div>
+            <div><label for="sfDate">Date shown</label><input id="sfDate" maxlength="30" placeholder="e.g. Nov 22"></div>
+            <div><label for="sfLength">Length</label><input id="sfLength" maxlength="20" placeholder="e.g. 32 min"></div>
+            <div><label for="sfTag">Label</label><select id="sfTag"><option>On Demand</option><option>Live</option><option>New Series</option></select></div>
+            <div class="full"><label for="sfScripture">Scripture</label><input id="sfScripture" maxlength="120" placeholder="e.g. John 3:16"></div>
+            <div class="full"><label for="sfSummary">Summary</label><textarea id="sfSummary" maxlength="1200"></textarea></div>
+            <div><label for="sfPoints">Key points</label><textarea id="sfPoints" placeholder="One point per line"></textarea></div>
+            <div><label for="sfQuestions">Reflection questions</label><textarea id="sfQuestions" placeholder="One question per line"></textarea></div>
+            <div class="full"><label for="sfPrayer">Closing prayer</label><textarea id="sfPrayer"></textarea></div>
+            <div class="full"><label for="sfAudio">Audio file (MP3 / M4A / WAV / OGG, max 50 MB)</label><input id="sfAudio" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg"><div class="admin-hint">Leave empty to keep the current audio.</div></div>
+            <div class="full"><label for="sfImage">Sermon image (JPG / PNG / WEBP, max 10 MB)</label><input id="sfImage" type="file" accept="image/*"><div class="admin-hint">Shown on sermon cards and the detail page. Leave empty to keep the current image.</div><img id="sfImagePreview" alt="Current sermon image" style="display:none;max-height:96px;border-radius:12px;margin-top:10px"></div>
+            <div><label for="sfOrder">Order</label><input id="sfOrder" type="number" value="0"></div>
+            <div><label class="rg-c" style="display:flex;gap:8px;align-items:center;margin-top:20px"><input id="sfActive" type="checkbox" checked> Visible on site</label></div>
+          </div>
+          <div class="admin-actions"><button class="cy-btn" type="submit">Save sermon</button><button class="cy-btn ghost" id="smReset" type="button">Clear form</button></div>
+          <div class="admin-msg" id="smMsg" role="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SERVICE -->
+    <section class="admin-panel" data-panel="service">
+      <div class="cb cloud rg-card admin-card">
+        <h2>Service details (home page + app)</h2>
+        <form id="svAdminForm">
+          <div class="admin-grid">
+            <div><label for="svTitle">Title</label><input id="svTitle" maxlength="80"></div>
+            <div><label for="svDay">Day label</label><input id="svDay" maxlength="60" placeholder="e.g. This Sunday"></div>
+            <div><label for="svTime">Time</label><input id="svTime" maxlength="40" placeholder="e.g. 10:30 AM"></div>
+            <div><label for="svPlace">Location</label><input id="svPlace" maxlength="80" placeholder="e.g. Main Sanctuary"></div>
+            <div class="full"><label for="svNote">Extra note</label><input id="svNote" maxlength="160"></div>
+          </div>
+          <div class="admin-actions"><button class="cy-btn" type="submit">Save service</button></div>
+          <div class="admin-msg" id="svMsg" role="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="admin-panel" data-panel="events">
+      <div class="cb cloud rg-card admin-card">
+        <h2>Saved events</h2><ul class="admin-list" id="evAdminList"></ul>
+      </div>
+      <div class="cb cloud rg-card admin-card">
+        <h2 id="evFormTitle">Add event</h2>
+        <form id="evAdminForm">
+          <div class="admin-grid">
+            <div><label for="efTitle">Title *</label><input id="efTitle" maxlength="100" required></div>
+            <div><label for="efDate">Date &amp; time shown</label><input id="efDate" maxlength="100" placeholder="e.g. Sun, Nov 22 • 9:30 AM"></div>
+            <div><label for="efIcon">Icon (emoji)</label><input id="efIcon" maxlength="8" value="⛪"></div>
+            <div><label for="efColor">Card colour</label><input id="efColor" type="color" value="#f9eedd"></div>
+            <div class="full"><label for="efDesc">Description</label><textarea id="efDesc" maxlength="300"></textarea></div>
+            <div><label for="efOrder">Order</label><input id="efOrder" type="number" value="0"></div>
+            <div><label class="rg-c" style="display:flex;gap:8px;align-items:center;margin-top:20px"><input id="efActive" type="checkbox" checked> Visible on site</label></div>
+          </div>
+          <div class="admin-actions"><button class="cy-btn" type="submit">Save event</button><button class="cy-btn ghost" id="evReset" type="button">Clear form</button></div>
+          <div class="admin-msg" id="evMsg" role="alert"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- GIVING -->
+    <section class="admin-panel" data-panel="giving">
+      <div class="cb cloud rg-card admin-card">
+        <h2>Saved giving methods</h2><ul class="admin-list" id="gvAdminList"></ul>
+      </div>
+      <div class="cb cloud rg-card admin-card">
+        <h2 id="gvFormTitle">Add giving method</h2>
+        <form id="gvAdminForm">
+          <div class="admin-grid">
+            <div><label for="gfType">Type</label><select id="gfType"><option value="bank">Bank account</option><option value="mobile">Mobile money / link</option></select></div>
+            <div><label for="gfLabel">Label *</label><input id="gfLabel" maxlength="100" placeholder="e.g. Main giving account" required></div>
+            <div class="gf-bank"><label for="gfBank">Bank name</label><input id="gfBank" maxlength="100"></div>
+            <div class="gf-bank"><label for="gfAcctName">Account name</label><input id="gfAcctName" maxlength="120"></div>
+            <div class="gf-bank"><label for="gfAcctNo">Account number</label><input id="gfAcctNo" maxlength="60"></div>
+            <div class="gf-bank"><label for="gfRouting">Sort / routing code</label><input id="gfRouting" maxlength="60"></div>
+            <div class="gf-mobile"><label for="gfProvider">Provider</label><input id="gfProvider" maxlength="80" placeholder="e.g. M-Pesa, PayPal"></div>
+            <div class="gf-mobile"><label for="gfMobile">Number / handle</label><input id="gfMobile" maxlength="80"></div>
+            <div class="gf-mobile"><label for="gfLink">Payment link</label><input id="gfLink" type="url" maxlength="300" placeholder="https://..."></div>
+            <div class="full"><label for="gfNotes">Notes</label><input id="gfNotes" maxlength="200"></div>
+            <div><label for="gfOrder">Order</label><input id="gfOrder" type="number" value="0"></div>
+            <div><label class="rg-c" style="display:flex;gap:8px;align-items:center;margin-top:20px"><input id="gfActive" type="checkbox" checked> Visible on site</label></div>
+          </div>
+          <div class="admin-actions"><button class="cy-btn" type="submit">Save method</button><button class="cy-btn ghost" id="gvReset" type="button">Clear form</button></div>
+          <div class="admin-msg" id="gvMsg" role="alert"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/admin.js"></script>
+</body></html>

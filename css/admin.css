@@ -1,0 +1,29 @@
+/* Admin-only layout. Uses the same colours/cards as the rest of the site. */
+.admin-wrap{max-width:920px;margin:0 auto;padding:26px 5vw 50px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.admin-head h1{font:600 34px/1.1 "Cormorant Garamond",serif;color:var(--brown);margin:0}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.admin-tabs button{font:600 14px Nunito,Inter,sans-serif;border:1px solid var(--gold);background:#fff;color:var(--brown);border-radius:20px;padding:9px 20px;cursor:pointer}
+.admin-tabs button.on{background:var(--gold2);color:#fff;border-color:var(--gold2)}
+.admin-panel{display:none}.admin-panel.on{display:block}
+.admin-card{margin-bottom:18px}
+.admin-card h2{font:600 22px "Cormorant Garamond",serif;color:var(--brown);margin:0 0 14px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.admin-grid .full{grid-column:1/-1}
+.admin-grid label{display:block;font:700 13px Nunito,Inter,sans-serif;color:var(--brown);margin-bottom:5px}
+.admin-grid input,.admin-grid select,.admin-grid textarea{width:100%;border:1px solid #e2cfae;border-radius:12px;padding:10px 12px;font:500 15px Inter,sans-serif;background:#fff;color:var(--ink)}
+.admin-grid textarea{min-height:88px;resize:vertical}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.admin-msg{font:600 14px Nunito,Inter,sans-serif;color:var(--brown);min-height:20px}
+.admin-list{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.admin-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fffdf8;border:1px solid #eddcc0;border-radius:14px;padding:10px 14px}
+.admin-list b{font:700 15px Nunito,Inter,sans-serif;color:var(--ink)}
+.admin-list small{display:block;color:#8a7b6a;font:500 12px Inter,sans-serif;margin-top:2px}
+.admin-list .ar{display:flex;gap:6px;flex:none}
+.admin-list button{font:700 12px Nunito,Inter,sans-serif;border:1px solid var(--gold);background:#fff;color:var(--brown);border-radius:12px;padding:7px 12px;cursor:pointer}
+.admin-list button.del{border-color:#d9a9a0;color:#a24135}
+.admin-hint{font:500 12px Inter,sans-serif;color:#8a7b6a;margin-top:5px}
+.admin-login{max-width:420px;margin:6vh auto}
+.admin-login h1{text-align:center;font:600 36px "Cormorant Garamond",serif;color:var(--brown);margin:0 0 6px}
+.admin-login p{text-align:center;font:500 14px Inter,sans-serif;color:#6b5b48}
+@media(max-width:640px){.admin-grid{grid-template-columns:1fr}.admin-head h1{font-size:28px}}
