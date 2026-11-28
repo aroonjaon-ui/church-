@@ -1,16 +1,16 @@
 /* Greater Light Mission - offline app shell. Bump CACHE when files change. */
-const CACHE = "glm-v8";
+const CACHE = "glm-v9";
 const SHELL = [
   "./", "./index.html", "./about.html", "./sermons.html", "./events.html",
-  "./register.html", "./app.html", "./admin.html", "./bible.html", "./manifest.webmanifest?v=8",
-  "./css/styles.css?v=8", "./css/theme-purple.css?v=8", "./css/motion.css?v=8", "./css/admin.css?v=8", "./css/bible.css?v=8",
-  "./js/config.js?v=8", "./js/site.js?v=8", "./js/pwa.js?v=8", "./js/app.js?v=8",
-  "./js/register.js?v=8", "./js/sermons.js?v=8", "./js/globe.js?v=8", "./js/bible.js?v=8",
-  "./js/supabase.js?v=8", "./js/home.js?v=8", "./js/events.js?v=8", "./js/admin.js?v=8",
+  "./register.html", "./app.html", "./admin.html", "./bible.html", "./manifest.webmanifest?v=9",
+  "./css/styles.css?v=9", "./css/theme-purple.css?v=9", "./css/motion.css?v=9", "./css/admin.css?v=9", "./css/bible.css?v=9",
+  "./js/config.js?v=9", "./js/site.js?v=9", "./js/pwa.js?v=9", "./js/app.js?v=9",
+  "./js/register.js?v=9", "./js/sermons.js?v=9", "./js/globe.js?v=9", "./js/bible.js?v=9",
+  "./js/supabase.js?v=9", "./js/home.js?v=9", "./js/events.js?v=9", "./js/admin.js?v=9",
   "./data/bible-kjv.json",
   "./images/logo.png", "./images/logo-book.png", "./images/pastor.jpg",
   "./images/pastor-1.jpg", "./images/pastor-2.jpg", "./images/pastor-3.jpg",
-  "./images/icon-192.png", "./images/icon-512.png"
+  "./images/icon-192.png", "./images/icon-512.png", "./images/icon-maskable-512.png"
 ];
 
 self.addEventListener("install", (event) => {

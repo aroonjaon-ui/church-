@@ -43,8 +43,9 @@
       if (r.error) throw r.error;
       return r.data;
     },
-    async signUp(email, password) {
-      var r = await need().auth.signUp({ email: email, password: password });
+    async signUp(email, password, name) {
+      var options = name ? { data: { name: name } } : {};
+      var r = await need().auth.signUp({ email: email, password: password, options: options });
       if (r.error) throw r.error;
       return r.data;
     },
