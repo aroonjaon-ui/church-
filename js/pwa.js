@@ -24,6 +24,15 @@
       link.innerHTML = "<span>📖</span>Bible";
       sheet.insertBefore(link, sheet.firstChild);
     }
+    var bar = document.querySelector(".btm");
+    if (bar && !document.getElementById("glm-btm-bible")) {
+      var tab = document.createElement("a");
+      tab.href = "bible.html";
+      tab.id = "glm-btm-bible";
+      tab.innerHTML = '<i class="bi">📖</i><span>Bible</span>';
+      if (/bible\.html/.test(location.pathname)) tab.className = "on";
+      bar.insertBefore(tab, document.getElementById("mbtn"));
+    }
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", addBibleLink);
   else addBibleLink();
