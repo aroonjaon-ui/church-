@@ -411,3 +411,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}
   .rg #rsub{display:block;width:100%;min-height:48px;margin-top:10px}
   .rg-act{flex-direction:column}.rg-act .cy-btn{width:100%;text-align:center}
 }
+
+/* Account gate: nothing on the public site is readable until signed in. */
+html.auth-locked body > *:not(.am){visibility:hidden!important;pointer-events:none!important;user-select:none!important}
+.am.required .am-x{display:none!important}
