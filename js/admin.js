@@ -214,16 +214,6 @@
       } catch (err) { msg("adMsg", err.message || "Could not sign in.", true); }
     };
     $("adPass").addEventListener("keydown", function (e) { if (e.key === "Enter") $("adIn").click(); });
-    $("adSignup").onclick = async function () {
-      if (!SB || !SB.enabled) return msg("adMsg", "Supabase is not configured yet.", true);
-      msg("adMsg", "Creating account...");
-      try {
-        var r = await SB.signUp(val("adEmail"), $("adPass").value);
-        msg("adMsg", r && r.user && !r.session
-          ? "Account created. Confirm your email, grant admin in Supabase SQL Editor, then sign in."
-          : "Account created. Grant admin in Supabase SQL Editor, then sign in.");
-      } catch (err) { msg("adMsg", err.message || "Could not create account.", true); }
-    };
     $("adOut").onclick = async function () { await SB.signOut(); resetAll(); showLogin(); };
 
     $("smReset").onclick = resetSermon;

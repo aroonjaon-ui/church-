@@ -36,6 +36,7 @@
       var u = await SB.user();
       if (!u) return false;
       var r = await client.from("profiles").select("role").eq("id", u.id).maybeSingle();
+      if (r.error) return false;
       return !!(r.data && r.data.role === "admin");
     },
     async signIn(email, password) {
