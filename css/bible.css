@@ -1,0 +1,24 @@
+/* Bible reader: same warm cards and type as the rest of the site. */
+#bible .in{max-width:860px}
+.bBar{display:grid;grid-template-columns:auto 1fr auto 1fr auto auto;align-items:end;gap:10px 12px;padding:18px 20px;margin-bottom:14px}
+.bBar label{font:800 12px Nunito,Inter,sans-serif;color:#7a5a3c;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.bBar .srch{margin:0;padding:10px 12px;min-width:0}
+.bBar .cy-btn{margin:0;padding:10px 16px;min-height:44px;white-space:nowrap}
+#bSearch{margin-bottom:8px}
+.bStatus{font:700 12.5px Nunito,Inter,sans-serif;margin:0 0 12px}
+.bRead{padding:24px 28px;font:500 17px/1.85 Inter,sans-serif;color:#4a2a14}
+.bRef{font:600 27px/1.2 "Cormorant Garamond",serif;color:#6b4a2c;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid #e6d5bb}
+.bRef small{font:700 13px Nunito,Inter,sans-serif;color:#8a7b6a}
+.bVerse{margin:0 0 13px}
+.bVerse sup{display:inline-block;min-width:26px;font:800 12px Nunito,Inter,sans-serif;color:#b9854a;vertical-align:super}
+.bEmpty{color:#8a7b6a;font:600 15px Nunito,Inter,sans-serif}
+@media(max-width:640px){
+  .bBar{grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+  .bBar label{grid-column:auto}
+  .bBar label:nth-of-type(2){grid-column:2}
+  .bBar .srch{grid-column:auto}
+  .bBar .cy-btn{grid-column:span 1;width:100%}
+  .bRead{padding:18px 16px;font-size:16px;line-height:1.75}
+  .bRef{font-size:24px}
+  #bSearch{font-size:16px}
+}

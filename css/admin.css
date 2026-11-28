@@ -27,3 +27,16 @@
 .admin-login h1{text-align:center;font:600 36px "Cormorant Garamond",serif;color:var(--brown);margin:0 0 6px}
 .admin-login p{text-align:center;font:500 14px Inter,sans-serif;color:#6b5b48}
 @media(max-width:640px){.admin-grid{grid-template-columns:1fr}.admin-head h1{font-size:28px}}
+@media(max-width:560px){
+  .admin-wrap{padding:18px 4vw calc(100px + env(safe-area-inset-bottom,0px))}
+  .admin-login{max-width:100%;margin:2vh auto;padding:20px 16px}
+  .admin-login h1{font-size:27px;margin-bottom:4px}
+  .admin-login p{font-size:12.5px;line-height:1.45}
+  .admin-grid{gap:8px}
+  .admin-grid label{font-size:12px;margin-bottom:4px}
+  .admin-grid input,.admin-grid select,.admin-grid textarea{padding:10px 12px;font-size:16px}
+  .admin-actions{gap:8px;margin-top:10px;flex-direction:column;align-items:stretch}
+  .admin-actions .cy-btn{width:100%;min-height:44px;margin:0}
+  .admin-msg{font-size:12.5px;min-height:18px}
+  .admin-tabs{gap:6px}.admin-tabs button{padding:8px 12px;font-size:13px}
+}

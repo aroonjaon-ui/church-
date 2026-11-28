@@ -15,7 +15,7 @@ for (const name of readdirSync(root)) {
     cpSync(join(root, name), join(out, name));
   }
 }
-for (const dir of ["css", "js", "images"]) {
+for (const dir of ["css", "js", "images", "data"]) {
   const from = join(root, dir);
   if (existsSync(from)) cpSync(from, join(out, dir), { recursive: true });
 }

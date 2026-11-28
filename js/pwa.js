@@ -7,6 +7,27 @@
   }
 
   var deferred = null;
+  // Bible link on every page: desktop nav + mobile More sheet.
+  function addBibleLink() {
+    var nav = document.querySelector("nav ul");
+    if (nav && !document.getElementById("glm-nav-bible")) {
+      var li = document.createElement("li");
+      li.innerHTML = '<a class="l" id="glm-nav-bible" href="bible.html">Bible</a>';
+      var appLink = nav.querySelector('a[href="app.html"]');
+      nav.insertBefore(li, appLink ? appLink.parentNode : null);
+    }
+    var sheet = document.getElementById("msheet");
+    if (sheet && !document.getElementById("glm-bible")) {
+      var link = document.createElement("a");
+      link.href = "bible.html";
+      link.id = "glm-bible";
+      link.innerHTML = "<span>📖</span>Bible";
+      sheet.insertBefore(link, sheet.firstChild);
+    }
+  }
+  if (document.readyState === "loading") addEventListener("DOMContentLoaded", addBibleLink);
+  else addBibleLink();
+
   function showInstall() {
     var sheet = document.getElementById("msheet");
     if (!sheet || document.getElementById("glm-install")) return;
