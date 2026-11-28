@@ -10,14 +10,14 @@
   // Bible link on every page: desktop nav + mobile More sheet.
   function addBibleLink() {
     var nav = document.querySelector("nav ul");
-    if (nav && !document.getElementById("glm-nav-bible")) {
+    if (nav && !nav.querySelector('a[href="bible.html"]')) {
       var li = document.createElement("li");
       li.innerHTML = '<a class="l" id="glm-nav-bible" href="bible.html">Bible</a>';
       var appLink = nav.querySelector('a[href="app.html"]');
       nav.insertBefore(li, appLink ? appLink.parentNode : null);
     }
     var sheet = document.getElementById("msheet");
-    if (sheet && !document.getElementById("glm-bible")) {
+    if (sheet && !sheet.querySelector('a[href="bible.html"]')) {
       var link = document.createElement("a");
       link.href = "bible.html";
       link.id = "glm-bible";
@@ -25,7 +25,7 @@
       sheet.insertBefore(link, sheet.firstChild);
     }
     var bar = document.querySelector(".btm");
-    if (bar && !document.getElementById("glm-btm-bible")) {
+    if (bar && !bar.querySelector('a[href="bible.html"]')) {
       var tab = document.createElement("a");
       tab.href = "bible.html";
       tab.id = "glm-btm-bible";

@@ -77,7 +77,7 @@
     const results = buildFlat().filter((v) => v.text.toLowerCase().indexOf(q) !== -1);
     list.innerHTML = `<h2 class="bRef">Search: “${esc(term)}” <small>${results.length} verses</small></h2>` +
       (results.length
-        ? results.slice(0, 500).map((v) => `<p class="bVerse"><sup>${esc(v.ref)}</sup><span>${esc(v.text)}</span></p>`).join("")
+        ? results.slice(0, 500).map((v) => `<p class="bVerse"><span class="bRefTag">${esc(v.ref)}</span>${esc(v.text)}</p>`).join("")
         : `<p class="bEmpty">No verses found. Try a shorter phrase.</p>`) +
       (results.length > 500 ? `<p class="bEmpty">Showing the first 500 results.</p>` : "");
   }

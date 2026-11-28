@@ -1,12 +1,12 @@
 /* Greater Light Mission - offline app shell. Bump CACHE when files change. */
-const CACHE = "glm-v6";
+const CACHE = "glm-v7";
 const SHELL = [
   "./", "./index.html", "./about.html", "./sermons.html", "./events.html",
-  "./register.html", "./app.html", "./admin.html", "./bible.html", "./manifest.webmanifest?v=6",
-  "./css/styles.css?v=6", "./css/theme-purple.css?v=6", "./css/motion.css?v=6", "./css/admin.css?v=6", "./css/bible.css?v=6",
-  "./js/config.js?v=6", "./js/site.js?v=6", "./js/pwa.js?v=6", "./js/app.js?v=6",
-  "./js/register.js?v=6", "./js/sermons.js?v=6", "./js/globe.js?v=6", "./js/bible.js?v=6",
-  "./js/supabase.js?v=6", "./js/home.js?v=6", "./js/events.js?v=6", "./js/admin.js?v=6",
+  "./register.html", "./app.html", "./admin.html", "./bible.html", "./manifest.webmanifest?v=7",
+  "./css/styles.css?v=7", "./css/theme-purple.css?v=7", "./css/motion.css?v=7", "./css/admin.css?v=7", "./css/bible.css?v=7",
+  "./js/config.js?v=7", "./js/site.js?v=7", "./js/pwa.js?v=7", "./js/app.js?v=7",
+  "./js/register.js?v=7", "./js/sermons.js?v=7", "./js/globe.js?v=7", "./js/bible.js?v=7",
+  "./js/supabase.js?v=7", "./js/home.js?v=7", "./js/events.js?v=7", "./js/admin.js?v=7",
   "./data/bible-kjv.json",
   "./images/logo.png", "./images/logo-book.png", "./images/pastor.jpg",
   "./images/pastor-1.jpg", "./images/pastor-2.jpg", "./images/pastor-3.jpg",
